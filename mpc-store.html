@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPC Store — Munashir Palestine Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#fdfaf5;
+  --bg2:#f5f0e8;
+  --bg3:#ede5d8;
+  --surface:#ffffff;
+  --border:#e8dfd0;
+  --border2:#d4c9b6;
+  --text:#1a1208;
+  --text2:#4a3f2f;
+  --muted:#8a7968;
+  --primary:#1d6b3e;
+  --primary2:#145c32;
+  --primary3:#0e4526;
+  --accent:#c8973a;
+  --accent2:#a87830;
+  --red:#c0392b;
+  --green:#1d6b3e;
+  --shadow:rgba(30,20,5,0.08);
+  --shadow2:rgba(30,20,5,0.15);
+}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── PATTERN BG ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(29,107,62,0.06) 1px, transparent 0);
+  background-size:28px 28px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:var(--primary);
+  color:rgba(255,255,255,0.85);
+  font-size:12px;font-weight:500;
+  padding:8px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:91;
+  letter-spacing:0.3px;
+}
+.topbar-left{display:flex;gap:20px;align-items:center}
+.topbar-right{display:flex;gap:16px;align-items:center}
+.topbar a{color:rgba(255,255,255,0.75);text-decoration:none;transition:color 0.2s}
+.topbar a:hover{color:white}
+.topbar-dot{width:4px;height:4px;background:rgba(255,255,255,0.3);border-radius:50%}
+
+/* ── HEADER ── */
+header{
+  background:var(--surface);
+  border-bottom:2px solid var(--border);
+  padding:0 32px;
+  position:sticky;top:0;z-index:90;
+  box-shadow:0 2px 20px var(--shadow);
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo-emblem{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(29,107,62,0.3);
+  font-size:22px;color:white;font-weight:900;
+  font-family:'Playfair Display',serif;
+  letter-spacing:-1px;
+}
+.logo-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:900;
+  color:var(--primary);letter-spacing:-0.5px;
+}
+.logo-sub{font-size:11px;color:var(--muted);margin-top:-1px;font-weight:500}
+
+.header-nav{display:flex;gap:4px;align-items:center}
+.hbtn{
+  background:transparent;border:none;
+  padding:9px 16px;border-radius:10px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:600;
+  color:var(--text2);cursor:pointer;
+  transition:all 0.2s;display:flex;align-items:center;gap:6px;
+}
+.hbtn:hover{background:var(--bg2);color:var(--text)}
+.hbtn.outline{
+  border:1.5px solid var(--border2);color:var(--text2);
+}
+.hbtn.outline:hover{border-color:var(--primary);color:var(--primary)}
+.hbtn.solid{
+  background:var(--primary);color:white;
+  box-shadow:0 3px 12px rgba(29,107,62,0.3);
+}
+.hbtn.solid:hover{background:var(--primary2);box-shadow:0 4px 16px rgba(29,107,62,0.4)}
+.cart-pill{
+  background:var(--accent);color:white;
+  border-radius:20px;padding:2px 8px;
+  font-size:11px;font-weight:700;
+  display:none;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,var(--primary3) 0%,var(--primary) 50%,#2d8a52 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,0.06) 1px,transparent 0);
+  background-size:22px 22px;
+}
+.hero-inner{
+  max-width:1240px;margin:0 auto;
+  padding:80px 32px 72px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.9);padding:6px 16px;border-radius:50px;
+  font-size:12px;font-weight:600;margin-bottom:20px;letter-spacing:0.5px;
+  backdrop-filter:blur(8px);
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,52px);font-weight:900;
+  color:white;line-height:1.15;margin-bottom:18px;
+  letter-spacing:-1px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--accent);
+}
+.hero-desc{
+  font-size:15px;color:rgba(255,255,255,0.75);
+  line-height:1.8;margin-bottom:32px;max-width:440px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-btn-primary{
+  background:var(--accent);color:white;
+  border:none;border-radius:12px;padding:14px 28px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;
+  cursor:pointer;transition:all 0.25s;
+  box-shadow:0 4px 16px rgba(200,151,58,0.4);
+}
+.hero-btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,151,58,0.5)}
+.hero-btn-secondary{
+  background:rgba(255,255,255,0.1);color:white;
+  border:1.5px solid rgba(255,255,255,0.25);border-radius:12px;padding:14px 28px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;
+  cursor:pointer;transition:all 0.25s;backdrop-filter:blur(8px);
+}
+.hero-btn-secondary:hover{background:rgba(255,255,255,0.18);transform:translateY(-2px)}
+
+.hero-stats{
+  display:flex;gap:32px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);border-radius:20px;padding:24px 28px;
+  width:fit-content;
+}
+.hstat-n{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;color:white;line-height:1;
+}
+.hstat-l{font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;font-weight:500}
+.hstat-div{width:1px;background:rgba(255,255,255,0.15)}
+
+.hero-visual{
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;
+}
+.hero-card{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(12px);border-radius:16px;padding:18px 20px;
+  display:flex;align-items:center;gap:14px;
+  transition:transform 0.3s;
+}
+.hero-card:hover{transform:translateX(-4px)}
+.hero-card-icon{font-size:28px;width:52px;height:52px;background:rgba(255,255,255,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-card-title{font-size:14px;font-weight:700;color:white;margin-bottom:3px}
+.hero-card-sub{font-size:12px;color:rgba(255,255,255,0.6)}
+.hero-card-price{font-size:16px;font-weight:800;color:var(--accent);margin-right:auto;margin-left:8px;white-space:nowrap}
+
+/* ── SECTION ── */
+.section{max-width:1240px;margin:0 auto;padding:64px 32px;position:relative;z-index:1}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(29,107,62,0.1);border:1px solid rgba(29,107,62,0.2);
+  color:var(--primary);padding:5px 14px;border-radius:50px;
+  font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3vw,36px);font-weight:900;
+  color:var(--text);letter-spacing:-0.5px;line-height:1.2;
+}
+.section-desc{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.7}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.fbtn{
+  border:1.5px solid var(--border2);background:var(--surface);
+  border-radius:50px;padding:8px 20px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  color:var(--text2);cursor:pointer;transition:all 0.22s;
+}
+.fbtn:hover{border-color:var(--primary);color:var(--primary);background:rgba(29,107,62,0.05)}
+.fbtn.active{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 4px 14px rgba(29,107,62,0.3)}
+
+/* ── PRODUCT GRID ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:22px}
+.pcard{
+  background:var(--surface);border-radius:20px;overflow:hidden;
+  border:1.5px solid var(--border);
+  box-shadow:0 2px 12px var(--shadow);
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+  cursor:pointer;
+}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 12px 36px var(--shadow2);border-color:var(--border2)}
+.pcard-top{padding:24px 22px 18px;border-bottom:1px solid var(--border);position:relative}
+.pbadge{
+  position:absolute;top:14px;right:14px;
+  padding:4px 10px;border-radius:6px;
+  font-size:11px;font-weight:700;color:white;
+}
+.picon{
+  width:62px;height:62px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:14px;
+}
+.ptitle{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.4}
+.psub{font-size:12px;color:var(--muted);line-height:1.5}
+.pcard-bot{padding:16px 22px}
+.pformat{
+  display:inline-flex;align-items:center;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:6px;padding:4px 10px;
+  font-size:11px;color:var(--text2);margin-bottom:12px;font-weight:500;
+}
+.pstars{display:flex;align-items:center;gap:3px;margin-bottom:12px}
+.pstar{font-size:11px}
+.prating{font-size:12px;font-weight:700;color:var(--accent);margin-right:4px}
+.prevs{font-size:11px;color:var(--muted)}
+.pprice-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pprice{font-size:21px;font-weight:800;color:var(--primary)}
+.pprice-old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-right:6px}
+.ptag{font-size:11px;padding:3px 9px;border-radius:5px;font-weight:600}
+.padd{
+  border:none;width:100%;padding:11px;border-radius:12px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;transition:all 0.2s;color:white;
+  background:var(--primary);box-shadow:0 3px 12px rgba(29,107,62,0.25);
+}
+.padd:hover{background:var(--primary2);transform:scale(1.02);box-shadow:0 5px 18px rgba(29,107,62,0.35)}
+.padd:active{transform:scale(0.98)}
+
+/* ── FEATURES ── */
+.features-strip{
+  background:var(--primary);
+  position:relative;z-index:1;
+  padding:0;
+}
+.features-strip::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,0.05) 1px,transparent 0);
+  background-size:18px 18px;
+}
+.features-inner{
+  max-width:1240px;margin:0 auto;
+  padding:36px 32px;
+  display:flex;justify-content:space-around;flex-wrap:wrap;gap:28px;
+  position:relative;z-index:1;
+}
+.feat{display:flex;align-items:center;gap:16px;min-width:190px}
+.feat-icon{
+  font-size:24px;width:52px;height:52px;border-radius:14px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.feat-title{font-size:14px;font-weight:700;color:white}
+.feat-desc{font-size:12px;color:rgba(255,255,255,0.6);margin-top:2px}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-fab{
+  position:fixed;bottom:28px;right:28px;z-index:88;
+  width:60px;height:60px;border-radius:50%;
+  background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,0.45);
+  cursor:pointer;text-decoration:none;border:none;
+  transition:transform 0.25s,box-shadow 0.25s;
+  animation:waPulse 2.5s infinite;
+}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,0.6)}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}
+  50%{box-shadow:0 6px 32px rgba(37,211,102,0.7),0 0 0 9px rgba(37,211,102,0.1)}
+}
+.wa-fab svg{width:30px;height:30px;fill:white}
+.wa-tooltip{
+  position:fixed;bottom:42px;right:96px;z-index:87;
+  background:var(--text);color:white;
+  padding:8px 14px;border-radius:10px;
+  font-size:12px;font-weight:600;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+}
+.wa-fab:hover ~ .wa-tooltip{opacity:1}
+
+/* ── CART ── */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(26,18,8,0.55);
+  backdrop-filter:blur(4px);z-index:95;display:none;
+}
+.cart-panel{
+  position:fixed;top:0;right:0;width:390px;max-width:95vw;
+  height:100vh;background:var(--surface);
+  border-left:2px solid var(--border);
+  z-index:96;padding:28px 24px;overflow-y:auto;
+  transform:translateX(100%);transition:transform 0.32s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 40px var(--shadow2);
+}
+.cart-open .cart-overlay{display:block}
+.cart-open .cart-panel{transform:translateX(0)}
+.cart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.cart-hd h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--text)}
+.cart-close{
+  background:var(--bg2);border:none;color:var(--muted);
+  width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:16px;
+  transition:background 0.2s;
+}
+.cart-close:hover{background:var(--bg3)}
+.citem{
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:14px;padding:14px;margin-bottom:10px;
+  display:flex;align-items:center;gap:12px;
+}
+.citem-icon{
+  width:46px;height:46px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  background:rgba(29,107,62,0.08);
+}
+.citem-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.citem-price{font-size:12px;color:var(--primary);font-weight:700}
+.citem-del{
+  background:rgba(192,57,43,0.08);border:none;color:var(--red);
+  width:30px;height:30px;border-radius:8px;cursor:pointer;
+  font-size:14px;flex-shrink:0;transition:background 0.2s;
+}
+.citem-del:hover{background:rgba(192,57,43,0.16)}
+.cart-total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:16px}
+.cart-total-row span:last-child{color:var(--primary)}
+.checkout-btn{
+  width:100%;padding:14px;border-radius:12px;border:none;
+  background:var(--primary);color:white;
+  font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;box-shadow:0 4px 16px rgba(29,107,62,0.35);
+  transition:all 0.2s;
+}
+.checkout-btn:hover{background:var(--primary2);box-shadow:0 6px 22px rgba(29,107,62,0.45)}
+.cart-empty{text-align:center;padding:56px 0;color:var(--muted)}
+.cart-empty-icon{font-size:52px;margin-bottom:12px}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--primary);color:white;
+  padding:12px 22px;border-radius:50px;
+  font-weight:700;font-size:13px;z-index:200;
+  opacity:0;transition:all 0.3s;
+  box-shadow:0 8px 24px rgba(29,107,62,0.35);
+  white-space:nowrap;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(26,18,8,0.7);
+  backdrop-filter:blur(6px);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--surface);border:2px solid var(--border2);
+  border-radius:24px;padding:40px;width:100%;max-width:420px;
+  box-shadow:0 24px 64px rgba(26,18,8,0.25);
+  transform:scale(0.94);transition:transform 0.25s;
+}
+.modal-bg.open .modal{transform:scale(1)}
+.modal-emblem{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:900;
+  color:white;margin-bottom:20px;
+  box-shadow:0 4px 16px rgba(29,107,62,0.3);
+}
+.modal h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;margin-bottom:6px;color:var(--text)}
+.modal p{font-size:13px;color:var(--muted);margin-bottom:26px;line-height:1.7}
+.igroup{margin-bottom:16px}
+.igroup label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:7px}
+.igroup input{
+  width:100%;padding:12px 14px;border-radius:12px;
+  background:var(--bg2);border:1.5px solid var(--border);
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+  outline:none;transition:border-color 0.2s;
+}
+.igroup input:focus{border-color:var(--primary);background:var(--surface)}
+.mbtn{
+  width:100%;padding:13px;border-radius:12px;border:none;
+  background:var(--primary);color:white;
+  font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;margin-top:4px;
+  box-shadow:0 4px 14px rgba(29,107,62,0.3);transition:all 0.2s;
+}
+.mbtn:hover{background:var(--primary2)}
+.mcancel{display:block;text-align:center;margin-top:12px;color:var(--muted);font-size:13px;cursor:pointer;transition:color 0.2s}
+.mcancel:hover{color:var(--text)}
+.merror{color:var(--red);font-size:12px;margin-top:8px;display:none;font-weight:600}
+
+/* ── ADMIN PANEL ── */
+#admin{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:var(--bg);overflow-y:auto;
+}
+.admin-hd{
+  background:var(--surface);border-bottom:2px solid var(--border);
+  padding:0 32px;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 16px var(--shadow);
+}
+.admin-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--text)}
+.admin-title span{color:var(--primary)}
+.admin-body{max-width:1100px;margin:0 auto;padding:40px 32px}
+.asec-title{
+  font-size:12px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:20px;padding-bottom:10px;
+  border-bottom:1.5px solid var(--border);
+}
+.atable{width:100%;border-collapse:collapse;margin-bottom:48px}
+.atable th{
+  text-align:left;padding:12px 16px;font-size:11px;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;
+  background:var(--bg2);border-bottom:1.5px solid var(--border);
+}
+.atable td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.atable tr:hover td{background:rgba(29,107,62,0.03)}
+.ainput{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;
+  width:90px;outline:none;transition:border-color 0.2s;
+}
+.ainput:focus{border-color:var(--primary);background:var(--surface)}
+.ainput-wide{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;
+  width:190px;outline:none;transition:border-color 0.2s;
+}
+.ainput-wide:focus{border-color:var(--primary);background:var(--surface)}
+.asave-btn{
+  background:rgba(29,107,62,0.1);border:1.5px solid rgba(29,107,62,0.25);
+  color:var(--primary);border-radius:8px;padding:7px 16px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:background 0.2s;
+}
+.asave-btn:hover{background:rgba(29,107,62,0.18)}
+.saved-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(29,107,62,0.1);border:1px solid rgba(29,107,62,0.2);
+  color:var(--primary);padding:4px 11px;border-radius:20px;
+  font-size:12px;font-weight:600;margin-left:8px;
+  opacity:0;transition:opacity 0.4s;
+}
+.wa-box{
+  background:rgba(37,211,102,0.06);border:1.5px solid rgba(37,211,102,0.2);
+  border-radius:16px;padding:24px;margin-bottom:16px;
+}
+.wa-box-title{font-size:14px;font-weight:700;color:#128c7e;margin-bottom:6px}
+.wa-box-desc{font-size:12px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.wainput{
+  width:100%;padding:11px 14px;border-radius:11px;
+  background:var(--surface);border:1.5px solid rgba(37,211,102,0.25);
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+  outline:none;margin-bottom:10px;transition:border-color 0.2s;
+}
+.wainput:focus{border-color:#25d366}
+.wasave-btn{
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  border:none;border-radius:10px;padding:11px 24px;
+  color:white;font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:14px;cursor:pointer;transition:filter 0.2s;
+}
+.wasave-btn:hover{filter:brightness(1.08)}
+.info-box{
+  background:rgba(200,151,58,0.08);border:1.5px solid rgba(200,151,58,0.2);
+  border-radius:14px;padding:20px;margin-bottom:32px;
+}
+.info-box-title{font-weight:700;color:var(--accent);margin-bottom:8px;font-size:14px}
+.info-box-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--primary3);color:rgba(255,255,255,0.7);
+  font-size:13px;padding:40px 32px 28px;
+  position:relative;z-index:1;
+}
+.footer-inner{max-width:1240px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:32px}
+.footer-brand{max-width:280px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-logo-box{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:white}
+.footer-logo-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:white}
+.footer-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,0.5)}
+.footer-col h4{font-size:12px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;transition:color 0.2s}
+.footer-col a:hover{color:white}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:24px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.4)}
+.footer-wa{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.3);
+  color:#4ade80;padding:7px 16px;border-radius:20px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  transition:background 0.2s;text-decoration:none;
+}
+.footer-wa:hover{background:rgba(37,211,102,0.25)}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .topbar{padding:8px 16px}
+  header{padding:0 16px}
+  .section{padding:48px 16px}
+  .admin-body{padding:28px 16px}
+  .footer-inner{padding:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>🇮🇩 Indonesia</span>
+    <div class="topbar-dot"></div>
+    <span>Pengiriman ke seluruh Indonesia</span>
+    <div class="topbar-dot"></div>
+    <span>Produk digital tersedia 24/7</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#" onclick="openWA()">📱 Hubungi Kami</a>
+    <div class="topbar-dot"></div>
+    <a href="#" onclick="openAdminLogin()">🔐 Admin</a>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-emblem">M</div>
+      <div>
+        <div class="logo-name">MPC Store</div>
+        <div class="logo-sub">Munashir Palestine Center</div>
+      </div>
+    </a>
+    <div class="header-nav">
+      <button class="hbtn" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Produk</button>
+      <button class="hbtn" onclick="openWA()">Dukungan</button>
+      <button class="hbtn outline" onclick="openAdminLogin()">🔐 Admin</button>
+      <button class="hbtn solid" onclick="toggleCart()">
+        🛒 Keranjang <span class="cart-pill" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🇮🇩 &nbsp;Toko Resmi MPC Indonesia</div>
+      <h1>Produk <em>Digital</em> &<br>Cetak Berkualitas</h1>
+      <p class="hero-desc">Dari e-book, template desain, hingga mug custom dan buku cetak — semua tersedia di satu tempat. Dibawa oleh tim Munashir Palestine Center.</p>
+      <div class="hero-btns">
+        <button class="hero-btn-primary" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Jelajahi Produk</button>
+        <button class="hero-btn-secondary" onclick="openWA()">💬 Tanya via WhatsApp</button>
+      </div>
+      <div class="hero-stats" style="margin-top:36px">
+        <div><div class="hstat-n">500+</div><div class="hstat-l">Produk Tersedia</div></div>
+        <div class="hstat-div"></div>
+        <div><div class="hstat-n">12rb+</div><div class="hstat-l">Pelanggan Puas</div></div>
+        <div class="hstat-div"></div>
+        <div><div class="hstat-n">4.9★</div><div class="hstat-l">Rating Rata-rata</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-cards"></div>
+  </div>
+</div>
+
+<!-- ══ PRODUCTS SECTION ══ -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">✦ Katalog Produk</div>
+      <div class="section-title">Semua Produk MPC</div>
+      <div class="section-desc">Pilih dari koleksi digital dan produk cetak custom kami</div>
+    </div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="fbtn active" onclick="filterP('all',this)">Semua</button>
+    <button class="fbtn" onclick="filterP('digital',this)">💎 Produk Digital</button>
+    <button class="fbtn" onclick="filterP('print',this)">🖨️ Cetak Custom</button>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</div>
+
+<!-- ══ FEATURES STRIP ══ -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feat"><div class="feat-icon">⚡</div><div><div class="feat-title">Pengiriman Instan</div><div class="feat-desc">Produk digital langsung tersedia</div></div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div><div class="feat-title">Pembayaran Aman</div><div class="feat-desc">Transaksi terenkripsi penuh</div></div></div>
+    <div class="feat"><div class="feat-icon">🎨</div><div><div class="feat-title">Full Custom</div><div class="feat-desc">Desain sesuai keinginanmu</div></div></div>
+    <div class="feat"><div class="feat-icon">♻️</div><div><div class="feat-title">Garansi Kepuasan</div><div class="feat-desc">Refund dalam 14 hari</div></div></div>
+    <div class="feat"><div class="feat-icon">🇮🇩</div><div><div class="feat-title">Kirim Se-Indonesia</div><div class="feat-desc">Dari Sabang sampai Merauke</div></div></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-box">M</div>
+          <div class="footer-logo-name">MPC Store</div>
+        </div>
+        <div class="footer-desc">Munashir Palestine Center — menyediakan produk digital dan cetak berkualitas untuk mendukung kegiatan sosial dan kemanusiaan.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#">E-Book & PDF</a></li>
+          <li><a href="#">Template Canva</a></li>
+          <li><a href="#">Kursus Online</a></li>
+          <li><a href="#">Preset Foto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cetak</h4>
+        <ul>
+          <li><a href="#">Mug Custom</a></li>
+          <li><a href="#">Buku Cetak</a></li>
+          <li><a href="#">Poster & Banner</a></li>
+          <li><a href="#">Kaos Custom</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#" onclick="openWA()">WhatsApp Support</a></li>
+          <li><a href="#">Cara Pemesanan</a></li>
+          <li><a href="#">Kebijakan Refund</a></li>
+          <li><a href="#">Tentang MPC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 MPC Store — Munashir Palestine Center. Hak cipta dilindungi.</div>
+      <a class="footer-wa" onclick="openWA()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hubungi via WhatsApp
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FAB ══ -->
+<button class="wa-fab" onclick="openWA()" title="Chat WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+<div class="wa-tooltip">Chat sekarang!</div>
+
+<!-- ══ CART ══ -->
+<div class="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-panel">
+  <div class="cart-hd">
+    <h2>🛒 Keranjang</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cart-items"></div>
+  <div id="cart-footer" style="display:none;border-top:1.5px solid var(--border);padding-top:20px;margin-top:8px">
+    <div class="cart-total-row"><span>Total:</span><span id="cart-total">Rp 0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Pesan via WhatsApp →</button>
+  </div>
+</div>
+
+<!-- ══ LOGIN MODAL ══ -->
+<div class="modal-bg" id="login-modal">
+  <div class="modal">
+    <div class="modal-emblem">M</div>
+    <h2>Panel Admin MPC</h2>
+    <p>Masukkan kata sandi untuk mengakses panel pengelolaan toko.</p>
+    <div class="igroup">
+      <label>Kata Sandi</label>
+      <input type="password" id="pass-in" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkPass()">
+      <div class="merror" id="pass-err">❌ Kata sandi salah. Coba lagi.</div>
+    </div>
+    <button class="mbtn" onclick="checkPass()">Masuk ke Panel</button>
+    <span class="mcancel" onclick="closeLogin()">Batal</span>
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div id="admin">
+  <div class="admin-hd">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo-emblem" style="width:42px;height:42px;font-size:18px">M</div>
+      <div class="admin-title">Panel Admin <span>MPC Store</span></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="hbtn outline" onclick="closeAdmin()">✕ Tutup Panel</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- WA Settings -->
+    <div class="asec-title">Pengaturan Kontak</div>
+    <div class="wa-box">
+      <div class="wa-box-title">📱 Nomor WhatsApp Toko</div>
+      <div class="wa-box-desc">
+        Masukkan nomor WhatsApp dengan kode negara tanpa tanda + (contoh: 6281234567890 untuk Indonesia).<br>
+        Nomor ini digunakan untuk tombol WhatsApp dan proses checkout.
+      </div>
+      <input class="wainput" type="text" id="wa-in" placeholder="Contoh: 6281234567890" oninput="this.value=this.value.replace(/\D/g,'')">
+      <input class="wainput" type="text" id="wa-msg-in" placeholder="Pesan sambutan default (opsional)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="wasave-btn" onclick="saveWA()">💾 Simpan Pengaturan WhatsApp</button>
+        <span class="saved-tag" id="wa-saved-tag">✓ Tersimpan</span>
+      </div>
+    </div>
+
+    <!-- Store Name -->
+    <div class="asec-title" style="margin-top:36px">Pengaturan Toko</div>
+    <div class="wa-box" style="background:rgba(200,151,58,0.06);border-color:rgba(200,151,58,0.2)">
+      <div class="wa-box-title" style="color:var(--accent)">🏪 Nama & Deskripsi Toko</div>
+      <div class="wa-box-desc">Ubah nama tampilan dan tagline toko yang muncul di header dan hero.</div>
+      <input class="wainput" style="border-color:rgba(200,151,58,0.25)" type="text" id="store-name-in" placeholder="Nama toko...">
+      <input class="wainput" style="border-color:rgba(200,151,58,0.25)" type="text" id="store-sub-in" placeholder="Tagline / sub-judul...">
+      <button class="wasave-btn" style="background:linear-gradient(135deg,var(--accent),var(--accent2))" onclick="saveStoreName()">💾 Simpan Nama Toko</button>
+      <span class="saved-tag" id="store-saved-tag">✓ Tersimpan</span>
+    </div>
+
+    <!-- Products Table -->
+    <div class="asec-title" style="margin-top:36px">Kelola Produk</div>
+    <table class="atable" id="atable">
+      <thead>
+        <tr>
+          <th>Ikon</th>
+          <th>Nama Produk</th>
+          <th>Harga (Rp)</th>
+          <th>Harga Coret (Rp)</th>
+          <th>Label</th>
+          <th>Simpan</th>
+        </tr>
+      </thead>
+      <tbody id="atbody"></tbody>
+    </table>
+
+    <div class="info-box">
+      <div class="info-box-title">💡 Informasi</div>
+      <div class="info-box-desc">Perubahan harga dan nama produk langsung diterapkan pada tampilan toko. Data disimpan selama sesi browser aktif. Untuk penyimpanan permanen, hosting file di server diperlukan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div id="toast"></div>
+
+<script>
+// ────────────────────────────────────
+// DATA
+// ────────────────────────────────────
+let products = [
+  {id:1,cat:'digital',icon:'📚',title:'Panduan Bisnis Digital',sub:'Dari ide hingga cuan nyata',price:149000,oldPrice:299000,badge:'Terlaris',badgeColor:'#f59e0b',format:'PDF • 120 halaman',rating:4.8,reviews:214,accent:'#1d6b3e'},
+  {id:2,cat:'digital',icon:'🎨',title:'Paket Template Canva Pro',sub:'50 desain siap pakai medsos',price:199000,oldPrice:null,badge:'Baru',badgeColor:'#06b6d4',format:'Canva • PNG • SVG',rating:4.9,reviews:87,accent:'#0891b2'},
+  {id:3,cat:'digital',icon:'🎓',title:'Kursus Desain Grafis',sub:'Dari pemula ke profesional',price:399000,oldPrice:799000,badge:'Diskon 50%',badgeColor:'#ef4444',format:'Video • 8 jam',rating:4.7,reviews:432,accent:'#dc2626'},
+  {id:4,cat:'digital',icon:'📷',title:'Preset Lightroom Sinematik',sub:'Koleksi Moody & Cinematic',price:99000,oldPrice:null,badge:null,badgeColor:null,format:'XMP • DNG • 30 preset',rating:4.6,reviews:158,accent:'#92400e'},
+  {id:5,cat:'print',icon:'☕',title:'Mug Keramik Custom',sub:'Desainmu di mug favoritmu',price:85000,oldPrice:null,badge:'Custom',badgeColor:'#1d6b3e',format:'Keramik • 330ml • Full color',rating:4.9,reviews:301,accent:'#1d6b3e'},
+  {id:6,cat:'print',icon:'📖',title:'Buku Cetak Custom',sub:'Cetak novel atau karyamu sendiri',price:250000,oldPrice:350000,badge:'Unggulan',badgeColor:'#7c3aed',format:'Cetak warna • Cover eksklusif',rating:4.8,reviews:96,accent:'#6d28d9'},
+  {id:7,cat:'print',icon:'🖼️',title:'Poster Seni Cetak',sub:'Kualitas museum, harga terjangkau',price:75000,oldPrice:null,badge:null,badgeColor:null,format:'A3 • A2 • Kertas 200g',rating:4.7,reviews:178,accent:'#be185d'},
+  {id:8,cat:'print',icon:'👕',title:'Kaos Custom DTG',sub:'Katun 100% • Sablon DTG',price:145000,oldPrice:180000,badge:'Diskon',badgeColor:'#ef4444',format:'Ukuran XS–3XL • Banyak warna',rating:4.6,reviews:245,accent:'#4d7c0f'},
+];
+
+let cart = [];
+let waNum = '6281234567890';
+let waMsg = 'Halo MPC Store! Saya ingin bertanya tentang produk 😊';
+let cartVisible = false;
+let curFilter = 'all';
+const PASS = '123456789ibu';
+
+// ────────────────────────────────────
+// RENDER PRODUCTS
+// ────────────────────────────────────
+function fmt(n){ return 'Rp '+n.toLocaleString('id-ID'); }
+
+function renderProducts(f){
+  const list = f==='all'?products:products.filter(p=>p.cat===f);
+  document.getElementById('pgrid').innerHTML = list.map(p=>`
+    <div class="pcard"
+      onmouseenter="this.style.borderColor='${p.accent}50'"
+      onmouseleave="this.style.borderColor='var(--border)'">
+      <div class="pcard-top">
+        ${p.badge?`<div class="pbadge" style="background:${p.badgeColor}">${p.badge}</div>`:''}
+        <div class="picon" style="background:${p.accent}12;border:1.5px solid ${p.accent}20">${p.icon}</div>
+        <div class="ptitle">${p.title}</div>
+        <div class="psub">${p.sub}</div>
+      </div>
+      <div class="pcard-bot">
+        <div class="pformat">${p.format}</div>
+        <div class="pstars">
+          ${[1,2,3,4,5].map(s=>`<span class="pstar" style="color:${s<=Math.round(p.rating)?'#f59e0b':'#d1c5b0'}">★</span>`).join('')}
+          <span class="prating">${p.rating}</span>
+          <span class="prevs">(${p.reviews} ulasan)</span>
+        </div>
+        <div class="pprice-row">
+          <div>
+            <span class="pprice" style="color:${p.accent}">${fmt(p.price)}</span>
+            ${p.oldPrice?`<span class="pprice-old">${fmt(p.oldPrice)}</span>`:''}
+          </div>
+          <span class="ptag" style="color:${p.cat==='digital'?'#0891b2':'#1d6b3e'};background:${p.cat==='digital'?'rgba(8,145,178,0.1)':'rgba(29,107,62,0.1)'}">
+            ${p.cat==='digital'?'Digital':'Cetak'}
+          </span>
+        </div>
+        <button class="padd" style="background:${p.accent};box-shadow:0 3px 12px ${p.accent}30" onclick="addCart(${p.id})">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterP(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(f);
+}
+
+// ────────────────────────────────────
+// HERO CARDS
+// ────────────────────────────────────
+function renderHeroCards(){
+  const picks = [products[0],products[4],products[2]];
+  document.getElementById('hero-cards').innerHTML = picks.map(p=>`
+    <div class="hero-card">
+      <div class="hero-card-icon">${p.icon}</div>
+      <div>
+        <div class="hero-card-title">${p.title}</div>
+        <div class="hero-card-sub">${p.format}</div>
+      </div>
+      <div class="hero-card-price">${fmt(p.price)}</div>
+    </div>
+  `).join('');
+}
+
+// ────────────────────────────────────
+// CART
+// ────────────────────────────────────
+function addCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCart();
+  showToast('✓ "'+p.title+'" ditambahkan!');
+}
+
+function removeCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  updateCart();
+}
+
+function updateCart(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const badge=document.getElementById('cart-count');
+  badge.textContent=total;
+  badge.style.display=total>0?'inline-flex':'none';
+
+  const itemsEl=document.getElementById('cart-items');
+  const footer=document.getElementById('cart-footer');
+
+  if(cart.length===0){
+    itemsEl.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Keranjang masih kosong</div></div>';
+    footer.style.display='none';
+  } else {
+    itemsEl.innerHTML=cart.map(i=>`
+      <div class="citem">
+        <div class="citem-icon">${i.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div class="citem-title">${i.title}</div>
+          <div class="citem-price">${fmt(i.price)} × ${i.qty}</div>
+        </div>
+        <button class="citem-del" onclick="removeCart(${i.id})">×</button>
+      </div>
+    `).join('');
+    const sum=cart.reduce((s,i)=>s+i.price*i.qty,0);
+    document.getElementById('cart-total').textContent=fmt(sum);
+    footer.style.display='block';
+  }
+}
+
+function toggleCart(){
+  cartVisible=!cartVisible;
+  document.body.classList.toggle('cart-open',cartVisible);
+}
+
+function checkout(){
+  const lines=cart.map(i=>`${i.icon} ${i.title} × ${i.qty} = ${fmt(i.price*i.qty)}`).join('\n');
+  const sum=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const msg=encodeURIComponent(`Halo MPC Store! Saya ingin memesan:\n\n${lines}\n\n💰 Total: ${fmt(sum)}`);
+  window.open(`https://wa.me/${waNum}?text=${msg}`,'_blank');
+}
+
+// ────────────────────────────────────
+// WHATSAPP
+// ────────────────────────────────────
+function openWA(){
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`,'_blank');
+}
+
+// ────────────────────────────────────
+// TOAST
+// ────────────────────────────────────
+let toastT;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ────────────────────────────────────
+// ADMIN LOGIN
+// ────────────────────────────────────
+function openAdminLogin(){
+  document.getElementById('login-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('pass-in').focus(),300);
+}
+function closeLogin(){
+  document.getElementById('login-modal').classList.remove('open');
+  document.getElementById('pass-in').value='';
+  document.getElementById('pass-err').style.display='none';
+}
+function checkPass(){
+  if(document.getElementById('pass-in').value===PASS){
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('pass-err').style.display='block';
+    const inp=document.getElementById('pass-in');
+    inp.style.borderColor='var(--red)';
+    setTimeout(()=>{ inp.style.borderColor=''; },1600);
+  }
+}
+
+// ────────────────────────────────────
+// ADMIN PANEL
+// ────────────────────────────────────
+function openAdmin(){
+  document.getElementById('admin').style.display='block';
+  renderAdminTable();
+  document.getElementById('wa-in').value=waNum;
+  document.getElementById('wa-msg-in').value=waMsg;
+  document.getElementById('store-name-in').value=document.querySelector('.logo-name').textContent;
+  document.getElementById('store-sub-in').value=document.querySelector('.logo-sub').textContent;
+}
+function closeAdmin(){
+  document.getElementById('admin').style.display='none';
+}
+function renderAdminTable(){
+  document.getElementById('atbody').innerHTML=products.map(p=>`
+    <tr>
+      <td style="font-size:22px;text-align:center">${p.icon}</td>
+      <td><input class="ainput-wide" value="${p.title}" id="t-${p.id}" oninput="clearSaved(${p.id})"></td>
+      <td><input class="ainput" type="number" value="${p.price}" id="pr-${p.id}" oninput="clearSaved(${p.id})"></td>
+      <td><input class="ainput" type="number" value="${p.oldPrice||''}" placeholder="—" id="op-${p.id}" oninput="clearSaved(${p.id})"></td>
+      <td><input class="ainput" value="${p.badge||''}" placeholder="—" id="b-${p.id}" oninput="clearSaved(${p.id})"></td>
+      <td>
+        <button class="asave-btn" onclick="saveProd(${p.id})">Simpan</button>
+        <span class="saved-tag" id="st-${p.id}">✓ Tersimpan</span>
+      </td>
+    </tr>
+  `).join('');
+}
+function clearSaved(id){ document.getElementById('st-'+id).style.opacity='0'; }
+function saveProd(id){
+  const p=products.find(x=>x.id===id);
+  const nt=document.getElementById('t-'+id).value.trim();
+  const np=parseFloat(document.getElementById('pr-'+id).value);
+  const rop=document.getElementById('op-'+id).value;
+  const nop=rop!==''?parseFloat(rop):null;
+  const nb=document.getElementById('b-'+id).value.trim()||null;
+  if(!nt||isNaN(np)||np<0){ showToast('⚠️ Data tidak valid'); return; }
+  p.title=nt; p.price=np; p.oldPrice=nop; p.badge=nb;
+  renderProducts(curFilter);
+  renderHeroCards();
+  document.getElementById('st-'+id).style.opacity='1';
+  setTimeout(()=>document.getElementById('st-'+id).style.opacity='0',2500);
+  showToast('✓ Produk "'+nt+'" disimpan!');
+}
+function saveWA(){
+  const n=document.getElementById('wa-in').value.replace(/\D/g,'');
+  const m=document.getElementById('wa-msg-in').value.trim();
+  if(n.length<7){ showToast('⚠️ Nomor WhatsApp tidak valid'); return; }
+  waNum=n; waMsg=m||'Halo MPC Store! Saya ingin bertanya tentang produk 😊';
+  const t=document.getElementById('wa-saved-tag');
+  t.style.opacity='1'; setTimeout(()=>t.style.opacity='0',2500);
+  showToast('✓ Pengaturan WhatsApp disimpan!');
+}
+function saveStoreName(){
+  const name=document.getElementById('store-name-in').value.trim();
+  const sub=document.getElementById('store-sub-in').value.trim();
+  if(!name) return;
+  document.querySelectorAll('.logo-name').forEach(el=>el.textContent=name);
+  document.querySelectorAll('.logo-sub').forEach(el=>el.textContent=sub);
+  document.querySelector('.admin-title').innerHTML='Panel Admin <span>'+name+'</span>';
+  document.title=name+' — MPC';
+  const t=document.getElementById('store-saved-tag');
+  t.style.opacity='1'; setTimeout(()=>t.style.opacity='0',2500);
+  showToast('✓ Nama toko diperbarui!');
+}
+
+// ────────────────────────────────────
+// INIT
+// ────────────────────────────────────
+renderProducts('all');
+renderHeroCards();
+updateCart();
+</script>
+</body>
+</html>
